@@ -34,7 +34,7 @@ add_action('widgets_init', 'pipe_register_sidebars');
 /**************** REGRAS DE PESQUISA *******************/
 /*******************************************************/
 
-// Restringe a busca pública apenas para 'posts'
+// Restringe a busca do form de pesquisa do site apenas para 'posts'
 function search_filter($query) {
     if (!is_admin() && $query->is_main_query() && $query->is_search) {
         $query->set('post_type', 'post');

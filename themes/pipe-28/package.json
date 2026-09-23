@@ -10,6 +10,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "autoprefixer": "^10.4.21",
     "gulp": "^5.0.1",
     "gulp-autoprefixer": "^9.0.0",
