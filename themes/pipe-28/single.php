@@ -68,13 +68,6 @@
                         </div>
                     </nav>
 
-                    <!-- Seção de Comentários -->
-                    <?php
-                    if (comments_open() || get_comments_number()) :
-                        comments_template();
-                    endif;
-                    ?>
-
                 </article>
 
             <?php endwhile; endif; ?>

@@ -20,7 +20,7 @@ add_filter('wp_headers', function($headers) {
 // 3. Remove histórico de revisões de banco de dados
 add_filter('wp_revisions_to_keep', '__return_zero');
 
-// 4. Trava expiração do login em 45 minutos (2700s)
+// 4. TimeOut - Trava expiração do login em 45 minutos (2700s)
 add_filter('auth_cookie_expiration', function($expiration, $user_id, $remember) {
     return 45 * MINUTE_IN_SECONDS;
 }, 10, 3);
@@ -38,7 +38,15 @@ add_filter('rest_endpoints', function($endpoints) {
     return $endpoints;
 });
 
-// 6. Desativa Feeds RSS/Atom e redireciona para a Home
+// 6. Oculta erros de banco de dados diretamente na classe $wpdb
+add_action('init', function() {
+    global $wpdb;
+    if (isset($wpdb) && is_object($wpdb)) {
+        $wpdb->hide_errors();
+    }
+});
+
+// 7. Desativa Feeds RSS/Atom e redireciona para a Home
 function disable_all_feeds() {
     wp_redirect(home_url('/'), 301);
     exit;
@@ -56,10 +64,4 @@ remove_action('wp_head', 'feed_links_extra', 3);
 remove_action('wp_head', 'feed_links', 2);
 
 
-// Oculta erros de banco de dados diretamente na classe $wpdb
-add_action('init', function() {
-    global $wpdb;
-    if (isset($wpdb) && is_object($wpdb)) {
-        $wpdb->hide_errors();
-    }
-});
+
